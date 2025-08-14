@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the Waitlist</title>
+  <meta name="description" content="Join the waitlist to be the first to try our next launch.">
+  <meta property="og:title" content="Join the Waitlist">
+  <meta property="og:description" content="Be first in line when we launch.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%237c3aed'/%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      --color-bg: #0a0a0a;
+      --color-surface: #101010;
+      --color-border: #1a1a1a;
+      --color-primary: #7c3aed;
+      --color-primary-strong: #6d28d9;
+      --color-primary-soft: #a78bfa;
+      --color-text: #e5e7eb;
+      --color-muted: #9ca3af;
+      --color-success: #22c55e;
+      --color-error: #ef4444;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --container-max: 1100px;
+      --content-max: 560px;
+      --input-height: 56px;
+      --button-height: 56px;
+
+      --shadow-1: 0 10px 30px #00000033;
+      --shadow-2: 0 20px 60px #0000004d;
+
+      --transition-fast: 120ms;
+      --transition-slow: 320ms;
+      --anim-in: 240ms;
+      --anim-out: 180ms;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, Apple Color Emoji, Segoe UI Emoji;
+      background: linear-gradient(180deg, #0a0a0a 0%, #0b0b0b 40%, #0a0a0a 100%);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bg-radials {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(800px 400px at 20% 10%, #7c3aed1a 0%, #00000000 60%),
+        radial-gradient(800px 400px at 80% 20%, #a78bfa14 0%, #00000000 60%),
+        radial-gradient(800px 400px at 50% 90%, #7c3aed0d 0%, #00000000 60%);
+      z-index: 0;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(#111111 1px, #00000000 1px),
+        linear-gradient(90deg, #111111 1px, #00000000 1px);
+      background-size: 40px 40px, 40px 40px;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container-max);
+      padding: 40px 24px 80px 24px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: var(--content-max);
+      background: #0f0f0fcc;
+      border: 1px solid #ffffff1a;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px #00000026;
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      backdrop-filter: blur(16px) saturate(120%);
+      padding: 28px;
+      transition: transform var(--transition-slow) ease;
+    }
+
+    .card-wrap {
+      position: relative;
+      width: 100%;
+      max-width: var(--content-max);
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: #ffffff0f;
+      box-shadow: 0 0 0 1px #ffffff12, 0 20px 60px #00000059;
+      margin-top: 4px;
+      perspective: 1000px;
+    }
+    .card-wrap::before { content: none; }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-text);
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #7c3aed;
+    }
+    .logo-text { font-weight: 700; letter-spacing: 0.4px; }
+
+    .headline { font-size: 40px; line-height: 1.1; margin: 8px 0 10px 0; letter-spacing: -0.01em; }
+    .subhead { color: var(--color-muted); margin: 0 0 22px 0; }
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      background: #ffffff0a;
+      border: 1px solid #ffffff14;
+      border-radius: var(--radius-md);
+      padding: 6px;
+      transition: border-color var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+    }
+    .input-group:has(input:focus) { border-color: #7c3aed; box-shadow: 0 0 0 6px #7c3aed12; }
+
+    .input, .button {
+      height: var(--input-height);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: #00000000;
+      color: var(--color-text);
+      padding: 0 16px;
+      width: 100%;
+      transition: box-shadow var(--transition-fast) ease, transform var(--transition-fast) ease, border-color var(--transition-fast) ease;
+    }
+
+    .input::placeholder { color: #6b7280; }
+    .input:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 4px #7c3aed1a;
+    }
+
+    .card { will-change: transform; transition: transform var(--transition-slow) ease; }
+    .card:hover { transform: translateZ(0); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: var(--button-height);
+      background: #7c3aed;
+      border: 1px solid #7c3aed;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 16px #7c3aed26;
+    }
+    .button:hover { transform: translateY(-1px); background: #6d28d9; box-shadow: 0 10px 24px #6d28d933; }
+    .button:active { transform: translateY(0px); box-shadow: 0 6px 16px #6d28d926; }
+    .button[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+    .fineprint { color: #9ca3af; font-size: 12px; }
+
+    .error { color: var(--color-error); font-size: 14px; min-height: 18px; }
+    .success-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #22c55e33;
+      background: #052e16cc;
+      color: #dcfce7;
+      margin-top: 12px;
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+    .success-banner.is-visible { display: block; animation: bannerIn 260ms ease-out forwards; }
+    @keyframes bannerIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hidden { display: none; }
+
+    .divider { height: 1px; background: var(--color-border); margin: 20px 0; }
+
+    .list { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0 0 0; }
+    .list-item { display: flex; gap: 10px; align-items: center; color: var(--color-muted); }
+    .dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--color-primary); box-shadow: 0 0 0 4px #7c3aed1a; }
+
+    @media (min-width: 720px) {
+      .headline { font-size: 48px; }
+      .row { grid-template-columns: 1fr 1fr; }
+      .form { grid-template-columns: 1fr; }
+      .input-group { grid-template-columns: 1fr auto; align-items: center; }
+      .button { height: var(--button-height); padding: 0 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <script src="./styles.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="bg-radials"></div>
+  <div class="bg-grid"></div>
+  <main class="container">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <a class="logo" href="#" aria-label="Home">
+      <span class="logo-mark"></span>
+    </a>
+
+    <div class="card-wrap">
+    <section class="card" aria-labelledby="wl-title">
+      <header>
+        <span class="kicker"><span class="kicker-dot"></span> Early access</span>
+        <h1 id="wl-title" class="headline">Be first. Join the waitlist.</h1>
+        <p class="subhead">Sign up to get early access, product updates, and a chance to influence the roadmap.</p>
+      </header>
+
+      <form id="waitlist-form" class="form" novalidate>
+        <div class="row">
+          <label class="sr-only" for="name">Name</label>
+          <input id="name" class="input" type="text" name="name" placeholder="Your name (optional)" autocomplete="name">
+        </div>
+
+        <div class="input-group">
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" class="input" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+          <button id="submit-btn" type="submit" class="button">
+            <span id="btn-label">Join waitlist</span>
+            <span id="btn-spinner" class="hidden" aria-hidden="true">⏳</span>
+          </button>
+        </div>
+
+        <input type="text" id="company" name="company" class="hidden" tabindex="-1" autocomplete="off">
+
+        <div id="error" class="error" role="alert" aria-live="polite"></div>
+        <div id="success" class="success-banner" role="status" aria-live="polite">You're on the list! Check your inbox for a confirmation.</div>
+
+        <p class="fineprint">We respect your privacy. Unsubscribe anytime.</p>
+      </form>
+
+      <div class="divider"></div>
+      <div class="list">
+        <div class="list-item"><span class="dot"></span><span>VIP early access invites</span></div>
+        <div class="list-item"><span class="dot"></span><span>Feature previews and roadmap input</span></div>
+        <div class="list-item"><span class="dot"></span><span>Giveaways for early supporters</span></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
+</body>
+</html>
+
